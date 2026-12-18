@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kirkorino.com — four redesign directions</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { padding: clamp(20px, 4vw, 56px); }
+  header { max-width: 1200px; margin: 0 auto 48px; }
+  header h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); font-weight: 900; letter-spacing: -.06em; line-height: .9; }
+  header h1 span { color: var(--blue); }
+  header p { max-width: 46rem; color: rgb(10 10 10 / 72%); font-size: 1.05rem; }
+  .palette { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .palette span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgb(10 10 10 / 8%); font-family: var(--mono); font-size: .7rem; }
+  .palette i { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(10 10 10 / 12%); }
+  .issues { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .issues li::before { content: '— '; color: var(--blue); font-weight: 700; }
+  section { max-width: 1200px; margin: 0 auto 56px; padding: clamp(20px, 3vw, 32px); border-radius: 32px; background: #fff; box-shadow: 0 0 0 1px rgb(10 10 10 / 6%), 0 12px 32px -16px rgb(10 10 10 / 18%); }
+  section.today { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 20px; }
+  .top h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 900; letter-spacing: -.05em; line-height: 1; }
+  .top h2 small { display: block; margin-bottom: 8px; font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; color: var(--blue); }
+  .open { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; }
+  .pick { padding: 4px 10px; border-radius: 999px; background: var(--blue); color: #fff; font-family: var(--mono); font-size: .62rem; font-weight: 700; letter-spacing: .06em; vertical-align: middle; margin-left: 8px; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 20px; font-size: .95rem; }
+  dt { font-family: var(--mono); font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  dd { margin: 0; }
+  .shots { display: grid; grid-template-columns: minmax(0, 3.4fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .shots figure { margin: 0; }
+  .shots .shot { border-radius: 14px; } .shots .shot img { height: auto; }
+  figcaption { margin-top: 6px; font-family: var(--mono); font-size: .62rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .changed { margin: 18px 0 0; padding: 0 0 0 18px; color: rgb(10 10 10 / 78%); font-size: .95rem; display: grid; gap: 4px; }
+  @media (max-width: 700px) { .shots { grid-template-columns: 1fr 1fr; } .shots figure:first-child { grid-column: 1 / -1; } dl { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <p class="mono" style="color:var(--blue)">kirkorino.com · redesign round 1</p>
+  <h1>Four directions, <span>same palette.</span></h1>
+  <p>Each one uses today’s colors and fonts and your real projects, including PicklePro, PASAN and Hakum Auto Care on hakumautocare.com. Open any of them to click around; try them at phone width too.</p>
+  <div class="palette"><span><i style="background:#f4f2ed"></i>Paper #F4F2ED</span><span><i style="background:#0a0a0a"></i>Ink #0A0A0A</span><span><i style="background:#1d36ff"></i>Blue #1D36FF</span><span><i style="background:#ff4d00"></i>Focus #FF4D00</span><span>Archivo + JetBrains Mono</span></div>
+  <ul class="issues">
+    <li>Today the page is about 17,000px tall on desktop; your work starts below a full screen of name and slogan.</li>
+    <li>On a phone the header loses Work, Profile, Process and Contact: there is no menu.</li>
+    <li>Thirty projects, but no way to filter or find one.</li>
+  </ul>
+</header>
+
+<section class="today">
+  <div class="top"><h2><small>TODAY</small>Bold editorial</h2></div>
+  <div class="shots"><figure><div class="shot"><img src="today/desktop-top.png" alt="Today, desktop"></div><figcaption>Desktop · 1440</figcaption></figure>
+    <figure><div class="shot"><img src="today/phone-top.png" alt="Today, phone"></div><figcaption>Phone · 390</figcaption></figure></div>
+</section>
+
+<section>
+  <div class="top"><h2><small>A</small>Glass Index <span class="pick">MY PICK</span></h2><a class="open press" href="a-glass-index.html">Open mock →</a></div>
+  <dl><dt>Idea</dt><dd>Apple-style calm: a floating frosted nav, a short intro that says who you build for, then every project as a rounded card you can filter by industry.</dd>
+    <dt>Best for</dt><dd>Business owners comparing designers who want to see “have you done a place like mine?” in one tap.</dd>
+    <dt>Trade-off</dt><dd>Softer and more product-like; loses some of today’s loud, poster-like edge.</dd></dl>
+  <div class="shots"><figure><div class="shot"><img src="shots/a-glass-index-desktop.png" alt=""></div><figcaption>Desktop</figcaption></figure><figure><div class="shot"><img src="shots/a-glass-index-phone.png" alt=""></div><figcaption>Phone</figcaption></figure></div>
+  <ul class="changed"><li>Phone menu opens as a sheet that grows out of the menu button</li><li>Filter chips with counts; an empty filter says so instead of showing nothing</li><li>Card corners follow the concentric rule (28 = 16 + 12); shadows instead of borders</li></ul>
+</section>
+
+<section>
+  <div class="top"><h2><small>B</small>Night Reel</h2><a class="open press" href="b-night-reel.html">Open mock →</a></div>
+  <dl><dt>Idea</dt><dd>A dark showreel. Your name stays huge, then the work plays as a full-width reel you drag or flick, landing on the nearest project like iOS scrolling.</dd>
+    <dt>Best for</dt><dd>Showing visual range (PASAN, Kaen, Casa Uno) to creative clients and brands.</dd>
+    <dt>Trade-off</dt><dd>Only one project is fully visible at a time; harder to scan all twelve quickly.</dd></dl>
+  <div class="shots"><figure><div class="shot"><img src="shots/b-night-reel-desktop.png" alt=""></div><figcaption>Desktop</figcaption></figure><figure><div class="shot"><img src="shots/b-night-reel-phone.png" alt=""></div><figcaption>Phone</figcaption></figure></div>
+  <ul class="changed"><li>Flick momentum is projected to pick the landing slide, not the nearest one to where you let go</li><li>Counter and progress bar (05 / 12)</li><li>Process becomes four short tiles; archive becomes three columns</li></ul>
+</section>
+
+<section>
+  <div class="top"><h2><small>C</small>Work First</h2><a class="open press" href="c-work-first.html">Open mock →</a></div>
+  <dl><dt>Idea</dt><dd>One sentence, then all 30 projects in a single searchable index. On desktop a preview follows your cursor; on a phone each row has a thumbnail.</dd>
+    <dt>Best for</dt><dd>Clients who already know you and want to find one project fast, or to judge how much you’ve shipped.</dd>
+    <dt>Trade-off</dt><dd>Least storytelling; the portfolio becomes a catalogue.</dd></dl>
+  <div class="shots"><figure><div class="shot"><img src="shots/c-work-first-desktop.png" alt=""></div><figcaption>Desktop</figcaption></figure><figure><div class="shot"><img src="shots/c-work-first-phone.png" alt=""></div><figcaption>Phone</figcaption></figure></div>
+  <ul class="changed"><li>Shortest page: about 2,750px on desktop</li><li>Search plus industry filter; a no-results state suggests what to type</li><li>PicklePro and PASAN carry a NEW tag</li></ul>
+</section>
+
+<section>
+  <div class="top"><h2><small>D</small>Editorial, Refined <span class="pick" style="background:var(--ink)">SAFE CHOICE</span></h2><a class="open press" href="d-editorial-refined.html">Open mock →</a></div>
+  <dl><dt>Idea</dt><dd>Today’s site, kept recognisable (giant name, square edges, mono labels, each project in its own color) with the problems fixed.</dd>
+    <dt>Best for</dt><dd>Keeping the identity people already know while making it work on phones and end sooner.</dd>
+    <dt>Trade-off</dt><dd>The smallest visual change; it won’t feel “new” to someone who has seen the current site.</dd></dl>
+  <div class="shots"><figure><div class="shot"><img src="shots/d-editorial-refined-desktop.png" alt=""></div><figcaption>Desktop</figcaption></figure><figure><div class="shot"><img src="shots/d-editorial-refined-phone.png" alt=""></div><figcaption>Phone</figcaption></figure></div>
+  <ul class="changed"><li>Phone gets a Menu button with a full-width sheet that slides down and back up the same way</li><li>Frosted sticky header; the first six projects as split stories, the other six in a 2-up grid, so the page is about half as long</li><li>Hairline outline on every screenshot; press feedback on links; hover effects only on devices with a mouse</li></ul>
+</section>
+</body>
+</html>

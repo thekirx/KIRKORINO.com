@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Project } from '../content/projects'
+import { primaryFeatureCount, type Project } from '../content/projects'
 import { ArrowIcon } from './ArrowIcon'
 
 interface ProjectFeatureProps {
@@ -13,7 +13,7 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
   return (
     <article
       id={`project-${project.slug}`}
-      className={`project-story project-story-${project.slug} ${index < 4 ? 'project-story-primary' : 'project-story-continuation'}`}
+      className={`project-story project-story-${project.slug} ${index < primaryFeatureCount ? 'project-story-primary' : 'project-story-continuation'}`}
       data-testid="featured-project"
     >
       <div className="story-copy" data-reveal>

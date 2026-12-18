@@ -10,6 +10,7 @@ const categoryOrder: ProjectCategory[] = [
   'Automotive',
   'Healthcare',
   'Business Services',
+  'Film & Media',
   'Experiments',
 ]
 

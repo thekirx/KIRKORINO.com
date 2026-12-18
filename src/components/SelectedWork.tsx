@@ -1,4 +1,4 @@
-import { featuredProjects } from '../content/projects'
+import { featuredProjects, primaryFeatureCount as primaryCount } from '../content/projects'
 import { ProjectFeature } from './ProjectFeature'
 import { ProjectIndex } from './ProjectIndex'
 import { SplitHeading } from './SplitHeading'
@@ -14,10 +14,10 @@ export function SelectedWork() {
         <ProjectIndex />
       </div>
       <div className="primary-stories">
-        {featuredProjects.slice(0, 4).map((project, index) => <ProjectFeature key={project.slug} project={project} index={index} />)}
+        {featuredProjects.slice(0, primaryCount).map((project, index) => <ProjectFeature key={project.slug} project={project} index={index} />)}
       </div>
       <div className="project-continuation">
-        {featuredProjects.slice(4).map((project, index) => <ProjectFeature key={project.slug} project={project} index={index + 4} />)}
+        {featuredProjects.slice(primaryCount).map((project, index) => <ProjectFeature key={project.slug} project={project} index={index + primaryCount} />)}
       </div>
     </section>
   )

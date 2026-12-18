@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C · Work First — Kirk Orino</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .head { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: end; padding: 28px var(--gutter) 24px; border-bottom: 1px solid var(--ink); }
+  .head h1 { font-size: clamp(2.2rem, 6vw, 5.4rem); font-weight: 900; letter-spacing: -.07em; line-height: .86; }
+  .head h1 span { color: var(--blue); }
+  .head p { grid-column: 1 / -1; max-width: 40rem; margin: 10px 0 0; color: rgb(10 10 10 / 70%); font-size: 1.05rem; }
+  .head .mail { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 700; white-space: nowrap; }
+  @media (max-width: 640px) { .head { grid-template-columns: 1fr; } .head .mail { justify-self: start; } }
+
+  .tools { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px var(--gutter);
+    background: rgb(244 242 237 / 80%); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); box-shadow: 0 1px 0 var(--line); }
+  .seg { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgb(10 10 10 / 6%); overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .seg button { flex: none; border: 0; padding: 8px 14px; border-radius: 999px; background: transparent; font-size: .85rem; font-weight: 600; cursor: pointer; transition: background 240ms var(--spring); }
+  .seg button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 2px rgb(10 10 10 / 10%), 0 0 0 1px rgb(10 10 10 / 4%); }
+  .search { display: flex; align-items: center; gap: 8px; padding: 0 14px; height: 40px; border-radius: 999px; border: 1px solid rgb(10 10 10 / 22%); background: #fff; min-width: min(100%, 240px); }
+  .search input { border: 0; outline: 0; background: transparent; font: inherit; font-size: .95rem; width: 100%; }
+  .search:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .row { display: grid; grid-template-columns: 3.5rem minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 2.4fr) 1.25rem; gap: 20px; align-items: center; padding: 18px var(--gutter); border-bottom: 1px solid var(--line); transition: background 200ms ease, padding 360ms var(--spring); }
+  .row .n { font-family: var(--mono); font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .row h3 { font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.05; overflow-wrap: anywhere; }
+  .row .c { font-family: var(--mono); font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .row .d { color: rgb(10 10 10 / 66%); font-size: .95rem; }
+  .row .tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--blue); color: #fff; font-family: var(--mono); font-size: .58rem; font-weight: 700; letter-spacing: .06em; vertical-align: middle; }
+  .row .thumb { display: none; }
+  @media (hover: hover) { .row:hover { background: var(--ink); color: #fff; padding-left: calc(var(--gutter) + 12px); } .row:hover .d, .row:hover .n { color: rgb(255 255 255 / 70%); } .row:hover .ar { transform: translate(2px, -2px); } }
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 76px minmax(0, 1fr) 1rem; gap: 4px 14px; padding: 12px var(--gutter); }
+    .row .n, .row .d { display: none; }
+    .row .thumb { display: block; grid-row: span 2; width: 76px; aspect-ratio: 1; border-radius: 12px; background: var(--c-bg); }
+    .row h3 { grid-column: 2; font-size: 1.2rem; } .row .c { grid-column: 2; color: var(--muted); } .row .ar { grid-column: 3; grid-row: 1 / 3; }
+    .row.plain .thumb { display: grid; place-items: center; font-weight: 900; letter-spacing: -.06em; font-size: 1.3rem; color: rgb(10 10 10 / 35%); background: rgb(10 10 10 / 6%); }
+  }
+  .row[hidden] { display: none; }
+  .empty { padding: 56px var(--gutter); text-align: center; color: var(--muted); }
+  .empty b { display: block; color: var(--ink); font-size: 1.2rem; margin-bottom: 6px; }
+
+  /* Floating preview follows the cursor, animating from where it is now (interruptible) */
+  .peek { position: fixed; z-index: 30; top: 0; left: 0; width: 360px; aspect-ratio: 4 / 3; border-radius: 16px; pointer-events: none; opacity: 0; scale: .9;
+    box-shadow: 0 24px 64px rgb(10 10 10 / 30%); transition: opacity 200ms ease, scale 380ms var(--spring); }
+  .peek.on { opacity: 1; scale: 1; }
+  @media (hover: none), (max-width: 760px) { .peek { display: none; } }
+
+  .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px; padding: 48px var(--gutter); background: var(--ink); color: #fff; }
+  .foot h4 { margin: 0 0 8px; font-size: 1.1rem; letter-spacing: -.02em; } .foot p { margin: 0; color: rgb(255 255 255 / 60%); font-size: .92rem; }
+  .foot .mono { color: var(--blue); }
+</style>
+</head>
+<body>
+<header class="head">
+  <h1>Kirk Orino <span>builds websites.</span></h1>
+  <a class="mail press" href="#">Start a project <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+  <p>Web designer + developer in Manila. 30 shipped projects for restaurants, courts, clinics, shops and software—here’s all of it.</p>
+</header>
+<div class="tools"><div class="seg" id="seg" role="toolbar" aria-label="Filter"></div>
+  <label class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14" stroke-linecap="round"/></svg><input id="q" placeholder="Search projects" aria-label="Search projects"></label></div>
+<main id="list"></main>
+<div class="peek shot" id="peek"><img alt=""></div>
+<footer class="foot">
+  <div><span class="mono">01 Discovery</span><h4>Understand the business first</h4><p>What it does, who it serves, what the site has to do.</p></div>
+  <div><span class="mono">02 Direction</span><h4>Decide before designing</h4><p>Structure, tone and look agreed up front.</p></div>
+  <div><span class="mono">03 Design + build</span><h4>One person, end to end</h4><p>No handoff, so nothing gets lost.</p></div>
+  <div><span class="mono">Contact</span><h4>kirkorino@gmail.com</h4><p>0931 058 8704 · Manila, PH</p></div>
+</footer>
+<script src="shared.js"></script>
+<script>
+  const { featured, archive, cats, img } = KO
+  const all = [...featured.map((p) => ({ ...p, f: true })), ...archive.map(([name, cat]) => ({ name, cat, sum: '', f: false }))]
+  const list = document.getElementById('list')
+  list.innerHTML = all.map((p, i) => `<a class="row ${p.img ? '' : 'plain'}" href="#" data-cat="${p.cat}" data-name="${p.name.toLowerCase()}" ${p.img ? `data-img="${img(p.img)}"` : ''} style="--c-bg:${p.bg || ''}">
+    ${p.img ? `<span class="thumb shot"><img src="${img(p.img)}" alt="" loading="lazy"></span>` : `<span class="thumb">${p.name.slice(0, 2)}</span>`}
+    <span class="n">${String(i + 1).padStart(3, '0')}</span><h3>${p.name}${p.slug === 'picklepro' || p.slug === 'pasan-film' ? '<span class="tag">NEW</span>' : ''}</h3><span class="c">${p.cat}</span><span class="d">${p.sum}</span>${KO.arrow}</a>`).join('') +
+    '<div class="empty" hidden><b>Nothing matches “<span id="qq"></span>”</b>Try a business name or an industry, like “coffee” or “Automotive”.</div>'
+  const seg = document.getElementById('seg'); let cat = ''
+  seg.innerHTML = ['All', ...cats].map((c, i) => `<button aria-pressed="${i === 0}" data-c="${i ? c : ''}">${c}</button>`).join('')
+  const q = document.getElementById('q')
+  const apply = () => { let n = 0; const s = q.value.trim().toLowerCase()
+    list.querySelectorAll('.row').forEach((r) => { const on = (!cat || r.dataset.cat === cat) && (!s || r.dataset.name.includes(s) || r.dataset.cat.toLowerCase().includes(s)); r.hidden = !on; n += on })
+    list.querySelector('.empty').hidden = n > 0; document.getElementById('qq').textContent = q.value }
+  seg.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); apply() }
+  q.oninput = apply
+
+  // Cursor-following preview: a critically damped follow, re-targeted every frame from its current position
+  const peek = document.getElementById('peek'), pimg = peek.querySelector('img'); let x = 0, y = 0, tx = 0, ty = 0, raf
+  const tick = () => { x += (tx - x) * .18; y += (ty - y) * .18; peek.style.translate = `${x}px ${y}px`; raf = requestAnimationFrame(tick) }
+  list.addEventListener('pointermove', (e) => { tx = e.clientX + 24; ty = Math.min(e.clientY - 120, innerHeight - 300); if (!raf) { x = tx; y = ty; tick() } })
+  list.addEventListener('pointerover', (e) => { const r = e.target.closest('.row'); if (r?.dataset.img) { pimg.src = r.dataset.img; peek.classList.add('on') } else peek.classList.remove('on') })
+  list.addEventListener('pointerleave', () => peek.classList.remove('on'))
+</script>
+</body>
+</html>
