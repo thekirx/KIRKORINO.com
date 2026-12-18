@@ -92,8 +92,8 @@ export const featuredProjects: Project[] = [
     featured: true,
     preview: '/previews/picklepro.jpg',
     previewAlt: 'PicklePro app sign-in screen with the Pickle mascot',
-    previewWidth: 1200,
-    previewHeight: 900,
+    previewWidth: 1600,
+    previewHeight: 1200,
   },
   {
     slug: 'pasan-film',
