@@ -6,10 +6,10 @@ describe('project catalog', () => {
     expect(featuredProjects.map(({ name }) => name)).toEqual([
       'Hakum Auto Care',
       'Casa Uno Villas',
-      'Buff Coffee Club',
-      'Tela Park',
       'PicklePro',
       'PASAN',
+      'Buff Coffee Club',
+      'Tela Park',
       'Cafe 10/23',
       'El Poco Cantina',
       'Oasis Pickleball Courts',

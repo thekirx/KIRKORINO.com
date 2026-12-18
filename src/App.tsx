@@ -9,7 +9,6 @@ import { Process } from './components/Process'
 import { ProjectArchive } from './components/ProjectArchive'
 import { ScrollRail } from './components/ScrollRail'
 import { SelectedWork } from './components/SelectedWork'
-import { Stats } from './components/Stats'
 import { useParallax } from './components/useParallax'
 import './styles.css'
 
@@ -28,7 +27,6 @@ export default function App() {
         <ProjectArchive />
         <Process />
         <AboutMe />
-        <Stats />
         <ContactCTA />
       </main>
       <Footer />

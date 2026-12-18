@@ -215,6 +215,8 @@ h1, h2, h3 { text-wrap: balance; }
 .project-story-kaen-manila { background: #ee5b2f; }
 .project-story-skycourt { background: #d6c7ff; }
 .project-story-picklepro { background: #e4eed8; }
+/* One long word: at the primary size it would run into the image */
+.primary-stories .project-story-picklepro .story-copy h3 { font-size: clamp(3.5rem, 6.4vw, 7rem); }
 .project-story-pasan-film { background: #0b0b0b; color: #fff; }
 
 .project-archive { padding: clamp(5rem, 9vw, 9rem) var(--gutter); background: var(--ink); color: #fff; }
@@ -284,14 +286,6 @@ h1, h2, h3 { text-wrap: balance; }
 .about-me-socials .social-note { opacity: .55; }
 .about-me-socials a:hover .social-note { opacity: .8; }
 
-.stats { padding: clamp(5rem, 9vw, 9rem) var(--gutter); background: var(--ink); color: #fff; }
-.stats > .meta-text { margin: 0 0 clamp(3rem, 5vw, 5rem); opacity: .62; }
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgb(255 255 255 / 55%); }
-.stat { display: flex; flex-direction: column; min-width: 0; padding: 1.75rem clamp(1.25rem, 2vw, 2rem) 1.75rem 0; border-right: 1px solid rgb(255 255 255 / 24%); }
-.stat:last-child { border-right: 0; }
-.stat-label { font-family: var(--mono); margin: 0 0 1.5rem; font-size: .67rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.stat-items { display: grid; gap: .35rem; margin: 0 0 2.5rem; padding: 0; list-style: none; font-size: .9rem; line-height: 1.3; color: #aeb8ff; }
-.stat-value { margin: auto 0 0; font-size: clamp(3.5rem, 7vw, 7rem); font-weight: 900; line-height: .8; letter-spacing: -.075em; font-variant-numeric: tabular-nums; }
 
 .split-heading { display: block; }
 /* The mask needs slack below the baseline or descenders (g, y, p) get clipped;
@@ -349,10 +343,9 @@ h1, h2, h3 { text-wrap: balance; }
   .about-me-portrait { max-width: 24rem; }
   .process-intro { grid-template-columns: 1fr; }
   .process-intro .meta-text { grid-row: auto; }
-  .process-steps, .stats-grid { grid-template-columns: 1fr 1fr; }
-  .process-step:nth-child(even), .stat:nth-child(even) { border-right: 0; }
-  .process-step:nth-child(n + 3), .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .stat:nth-child(n + 3) { border-top-color: rgb(255 255 255 / 24%); }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .process-step:nth-child(even) { border-right: 0; }
+  .process-step:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .footer-columns { grid-template-columns: 1fr 1fr; }
 }
 
@@ -368,7 +361,7 @@ h1, h2, h3 { text-wrap: balance; }
   .hero-foot { grid-template-columns: 1fr; padding-top: 3.5rem; }
   .editorial-link { justify-self: start; }
   .hero-services span { min-height: 3.6rem; }
-  .about, .work-index, .primary-stories .project-story, .project-continuation .project-story, .project-archive, .process, .about-me, .stats, .contact-cta { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .about, .work-index, .primary-stories .project-story, .project-continuation .project-story, .project-archive, .process, .about-me, .contact-cta { padding-left: var(--gutter); padding-right: var(--gutter); }
   .about-me-copy h2 { font-size: clamp(2.6rem, 13vw, 4.5rem); }
   .process-intro h2 { font-size: clamp(3rem, 15vw, 5rem); }
   .about h2, .archive-intro h2 { font-size: clamp(3.5rem, 18vw, 6rem); }
@@ -391,12 +384,10 @@ h1, h2, h3 { text-wrap: balance; }
   .contact-cta h2 { font-size: clamp(3.8rem, 18vw, 7rem); margin: 2rem 0 4rem; }
   .contact-actions { display: grid; }
   .phone-link { justify-self: start; }
-  .process-steps, .stats-grid { grid-template-columns: 1fr; }
-  .process-step, .stat { border-right: 0; }
-  .process-step:nth-child(n + 2), .stat:nth-child(n + 2) { border-top: 1px solid var(--line); }
-  .stat:nth-child(n + 2) { border-top-color: rgb(255 255 255 / 24%); }
+  .process-steps { grid-template-columns: 1fr; }
+  .process-step { border-right: 0; }
+  .process-step:nth-child(n + 2) { border-top: 1px solid var(--line); }
   .step-label { margin-bottom: 2.5rem; }
-  .stat-items { margin-bottom: 1.5rem; }
   .footer-columns { grid-template-columns: 1fr; gap: 2rem; }
   .footer-wordmark { font-size: 22vw; }
   .footer-bar { grid-template-columns: 1fr auto; gap: 1rem; }
