@@ -6,6 +6,7 @@ export type ProjectCategory =
   | 'Retail'
   | 'Software & Systems'
   | 'Business Services'
+  | 'Film & Media'
   | 'Experiments'
 
 export interface Project {
@@ -31,7 +32,7 @@ export const featuredProjects: Project[] = [
     description: 'A high-impact customer site paired with useful tools for branches, queues, inquiries, and operations.',
     featureHeadline: 'Hakum Auto Care',
     featureSummary: 'A high-impact customer site paired with tools for branches, queues, inquiries, and operations.',
-    url: 'https://auto-detailingand-carwash.vercel.app',
+    url: 'https://hakumautocare.com',
     featured: true,
     preview: '/previews/hakum-auto-care.webp',
     previewAlt: 'Hakum Auto Care website homepage',
@@ -77,6 +78,34 @@ export const featuredProjects: Project[] = [
     featured: true,
     preview: '/previews/tela-park.jpg',
     previewAlt: 'Tela Park Pickleball Center website homepage',
+    previewWidth: 1600,
+    previewHeight: 1000,
+  },
+  {
+    slug: 'picklepro',
+    name: 'PicklePro',
+    category: 'Software & Systems',
+    description: 'A pickleball coaching app: rate your game or upload a video, then get focus areas, drills, and a practice plan.',
+    featureHeadline: 'PicklePro',
+    featureSummary: 'Rate your game, get a plan, see your progress: a coaching app with Pickle as your guide, from session logs to video analysis.',
+    url: 'https://picklepro.kirkorino.com',
+    featured: true,
+    preview: '/previews/picklepro.jpg',
+    previewAlt: 'PicklePro app sign-in screen with the Pickle mascot',
+    previewWidth: 1200,
+    previewHeight: 900,
+  },
+  {
+    slug: 'pasan-film',
+    name: 'PASAN',
+    category: 'Film & Media',
+    description: 'The release site for PASAN, a short horror film: watch the full film free, meet the cast, and see who made it possible.',
+    featureHeadline: 'PASAN',
+    featureSummary: 'Some losses are buried. Others are carried. A dark, cinematic home for a short horror film, with the full film streaming free.',
+    url: 'https://pasanfilm.site',
+    featured: true,
+    preview: '/previews/pasan-film.jpg',
+    previewAlt: 'PASAN short film website with the red title wordmark',
     previewWidth: 1600,
     previewHeight: 1000,
   },

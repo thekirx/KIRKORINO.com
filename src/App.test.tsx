@@ -12,7 +12,7 @@ describe('portfolio page', () => {
     expect(screen.getByRole('heading', { name: 'Not just another website.' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Selected work' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Let’s make it impossible to ignore.' })).toBeInTheDocument()
-    expect(screen.getAllByTestId('project-index-item')).toHaveLength(10)
+    expect(screen.getAllByTestId('project-index-item')).toHaveLength(12)
     expect(screen.getAllByRole('link', { name: /email kirk|available for projects/i })[0]).toHaveAttribute(
       'href',
       expect.stringContaining('mailto:kirkorino@gmail.com'),
@@ -23,10 +23,10 @@ describe('portfolio page', () => {
     )
   })
 
-  it('renders ten featured links and all eighteen archive links securely', () => {
+  it('renders twelve featured links and all eighteen archive links securely', () => {
     render(<App />)
 
-    expect(screen.getAllByTestId('featured-project')).toHaveLength(10)
+    expect(screen.getAllByTestId('featured-project')).toHaveLength(12)
     expect(screen.getAllByTestId('archive-project')).toHaveLength(18)
     for (const link of screen.getAllByRole('link', { name: /view (?:live project|.* live)/i })) {
       expect(link).toHaveAttribute('target', '_blank')

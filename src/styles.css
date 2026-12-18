@@ -214,6 +214,8 @@ h1, h2, h3 { text-wrap: balance; }
 .project-story-oasis-pickleball { background: #0f4d4a; color: #fff; }
 .project-story-kaen-manila { background: #ee5b2f; }
 .project-story-skycourt { background: #d6c7ff; }
+.project-story-picklepro { background: #e4eed8; }
+.project-story-pasan-film { background: #0b0b0b; color: #fff; }
 
 .project-archive { padding: clamp(5rem, 9vw, 9rem) var(--gutter); background: var(--ink); color: #fff; }
 .archive-intro { margin-bottom: clamp(3rem, 5vw, 5rem); }
