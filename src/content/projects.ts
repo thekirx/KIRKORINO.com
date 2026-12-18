@@ -217,3 +217,6 @@ export const archiveProjects: Project[] = [
 ]
 
 export const allProjects = [...featuredProjects, ...archiveProjects]
+
+/** The first featured projects get the large split layout; the rest pair up in two columns. */
+export const primaryFeatureCount = 6
