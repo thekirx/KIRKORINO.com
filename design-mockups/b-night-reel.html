@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B · Night Reel — Kirk Orino</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { background: var(--ink); color: #fff; }
+  .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 14px var(--gutter);
+    background: rgb(10 10 10 / 70%); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+    mask-image: linear-gradient(#000 85%, transparent); }
+  .wm { font-weight: 900; letter-spacing: -.07em; font-size: 1.1rem; }
+  .top nav { display: flex; gap: clamp(12px, 3vw, 36px); }
+  .top nav a { color: rgb(255 255 255 / 70%); } .top nav a.on { color: #fff; }
+  @media (hover: hover) { .top nav a:hover { color: #fff; } }
+  .dot { display: inline-flex; align-items: center; gap: 8px; }
+  .dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 4px rgb(61 220 132 / 18%); }
+  @media (max-width: 640px) { .top nav a:not(.on):not([href="#contact"]) { display: none; } .dot { display: none; } }
+
+  .hero { padding: clamp(40px, 8vw, 96px) var(--gutter) clamp(28px, 4vw, 48px); display: grid; gap: 28px; }
+  .hero h1 { font-size: clamp(3.6rem, 15vw, 15rem); font-weight: 900; line-height: .8; letter-spacing: -.075em; }
+  .hero h1 span { display: block; color: var(--blue); }
+  .hero-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+  .hero-row p { max-width: 30rem; margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.45; color: rgb(255 255 255 / 72%); }
+  .hero-row p b { color: #fff; font-weight: 600; }
+
+  .reel-head { display: flex; justify-content: space-between; align-items: center; padding: 0 var(--gutter) 16px; color: rgb(255 255 255 / 60%); }
+  .count { font-variant-numeric: tabular-nums; color: #fff; }
+  .arrows { display: flex; gap: 8px; }
+  .arrows button { width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 22%); background: transparent; display: grid; place-items: center; cursor: pointer; }
+  @media (hover: hover) { .arrows button:hover { background: rgb(255 255 255 / 10%); } }
+
+  .reel { display: flex; gap: 14px; overflow-x: auto; padding: 0 var(--gutter) 8px; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter);
+    scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; touch-action: pan-x pan-y; }
+  .reel.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+  .reel::-webkit-scrollbar { display: none; }
+  .slide { flex: none; width: min(78vw, 980px); scroll-snap-align: start; border-radius: 24px; padding: 10px; background: var(--c-bg); color: var(--c-fg);
+    display: grid; grid-template-rows: auto 1fr; transition: opacity 400ms var(--spring); }
+  .slide .shot { aspect-ratio: 16 / 9; border-radius: 14px; } /* 24 = 14 + 10 */
+  .slide .meta { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: end; padding: 20px 14px 12px; }
+  .slide h3 { font-size: clamp(2rem, 5vw, 4.4rem); font-weight: 900; letter-spacing: -.065em; line-height: .9; }
+  .slide p { grid-column: 1; margin: 0; max-width: 34rem; opacity: .75; font-size: .98rem; }
+  .slide .mono { opacity: .6; grid-column: 1 / -1; }
+  .slide .go { grid-row: 2 / 4; grid-column: 2; align-self: end; display: inline-flex; gap: 8px; align-items: center; padding: 12px 18px; border-radius: 999px; background: var(--c-fg); color: var(--c-bg); font-weight: 700; white-space: nowrap; }
+  @media (max-width: 640px) { .slide { width: 86vw; } .slide .shot { aspect-ratio: 4 / 5; } .slide .go { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 10px; } }
+
+  .progress { margin: 20px var(--gutter) 0; height: 2px; background: rgb(255 255 255 / 14%); border-radius: 2px; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: calc(100% / 12); background: var(--blue); transform-origin: left; transition: translate 300ms var(--spring); }
+
+  .band { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1px; margin: clamp(56px, 8vw, 112px) var(--gutter) 0; background: rgb(255 255 255 / 14%); border-radius: 24px; overflow: hidden; }
+  .band div { background: var(--ink); padding: 28px 24px; display: grid; gap: 10px; }
+  .band .mono { color: var(--blue); }
+  .band h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.04em; }
+  .band p { margin: 0; color: rgb(255 255 255 / 62%); font-size: .95rem; }
+
+  .more { padding: clamp(56px, 8vw, 112px) var(--gutter) 0; }
+  .more h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 850; letter-spacing: -.05em; margin-bottom: 20px; }
+  .cols { columns: 3 260px; column-gap: 40px; }
+  .cols a { break-inside: avoid; display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgb(255 255 255 / 14%); }
+  .cols a span:last-child { color: rgb(255 255 255 / 45%); font-size: .6rem; text-align: right; }
+  @media (hover: hover) { .cols a:hover { color: var(--blue); } }
+
+  .end { margin: clamp(56px, 8vw, 112px) var(--gutter) var(--gutter); padding: clamp(32px, 6vw, 80px); border-radius: 32px; background: var(--blue); }
+  .end h2 { font-size: clamp(2.6rem, 8vw, 7rem); font-weight: 900; letter-spacing: -.07em; line-height: .86; max-width: 11ch; }
+  .end .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 22px; border-radius: 999px; font-weight: 700; }
+  .btn.w { background: #fff; color: var(--blue); } .btn.g { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 50%); }
+</style>
+</head>
+<body>
+<header class="top"><a class="wm" href="#">KO®</a>
+  <nav aria-label="Primary"><a class="on" href="#reel">Work</a><a href="#process">Process</a><a href="#more">Archive</a><a href="#contact">Contact</a></nav>
+  <span class="dot mono">Booking 2026</span></header>
+
+<section class="hero">
+  <h1>Kirk<span>Orino</span></h1>
+  <div class="hero-row">
+    <p><b>Web designer + developer in Manila.</b> Sharp identities and useful websites for restaurants, courts, clinics and shops.</p>
+    <span class="mono" style="color:rgb(255 255 255 / 55%)">Drag the reel →</span>
+  </div>
+</section>
+
+<div class="reel-head" id="reel"><span class="mono">Selected work · <span class="count" id="count">01 / 12</span></span>
+  <div class="arrows"><button aria-label="Previous project" id="prev">←</button><button aria-label="Next project" id="next">→</button></div></div>
+<div class="reel" id="track"></div>
+<div class="progress"><i id="bar"></i></div>
+
+<section class="band" id="process"></section>
+<section class="more" id="more"><h2>Archive · 18 more</h2><div class="cols" id="cols"></div></section>
+<section class="end" id="contact"><span class="mono" style="opacity:.7">New business · 2026</span><h2>Let’s make it impossible to ignore.</h2>
+  <div class="row"><a class="btn w press" href="#">Email Kirk →</a><a class="btn g press" href="tel:+639310588704">Call 0931 058 8704</a></div></section>
+
+<script src="shared.js"></script>
+<script>
+  const { featured, archive, steps, img } = KO
+  const track = document.getElementById('track')
+  track.innerHTML = featured.map((p, i) => `<article class="slide" style="--c-bg:${p.bg};--c-fg:${p.fg}">
+    <div class="shot ${p.fg === '#fff' ? 'on-dark' : ''}"><img src="${img(p.img)}" alt="${p.name} website" draggable="false" loading="${i < 2 ? 'eager' : 'lazy'}"></div>
+    <div class="meta"><span class="mono">${String(i + 1).padStart(2, '0')} · ${p.cat}</span><h3>${p.name}</h3><p>${p.sum}</p><a class="go press" href="#">View live ${KO.arrow}</a></div></article>`).join('')
+  document.getElementById('process').innerHTML = steps.map(([t, s], i) => `<div><span class="mono">Step ${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${s}</p></div>`).join('')
+  document.getElementById('cols').innerHTML = archive.map(([n, c]) => `<a href="#"><span>${n}</span><span class="mono">${c}</span></a>`).join('')
+
+  const slides = [...track.children], count = document.getElementById('count'), bar = document.getElementById('bar')
+  const slideAt = () => slides.reduce((b, s, i) => Math.abs(s.offsetLeft - track.scrollLeft - track.offsetLeft) < Math.abs(slides[b].offsetLeft - track.scrollLeft - track.offsetLeft) ? i : b, 0)
+  track.addEventListener('scroll', () => { const i = slideAt(); count.textContent = `${String(i + 1).padStart(2, '0')} / 12`; bar.style.translate = `${i * 100}% 0` }, { passive: true })
+  const go = (i) => track.scrollTo({ left: slides[Math.max(0, Math.min(11, i))].offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: 'smooth' })
+  document.getElementById('prev').onclick = () => go(slideAt() - 1)
+  document.getElementById('next').onclick = () => go(slideAt() + 1)
+
+  // Mouse drag with Apple's momentum projection: land on the slide nearest where the flick is heading.
+  const project = (v, d = 0.998) => (v / 1000) * d / (1 - d)
+  let down = null, hist = []
+  track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = { x: e.clientX, s: track.scrollLeft }; hist = [[e.clientX, performance.now()]]; track.setPointerCapture(e.pointerId) })
+  track.addEventListener('pointermove', (e) => { if (!down) return; if (Math.abs(e.clientX - down.x) > 6) track.classList.add('dragging'); track.scrollLeft = down.s - (e.clientX - down.x); hist.push([e.clientX, performance.now()]); hist = hist.slice(-5) })
+  track.addEventListener('pointerup', () => {
+    if (!down) return
+    const [a, b] = [hist[0], hist[hist.length - 1]], v = b[1] > a[1] ? -(b[0] - a[0]) / (b[1] - a[1]) * 1000 : 0
+    const aim = track.scrollLeft + project(v)
+    const target = slides.reduce((best, s, i) => Math.abs(s.offsetLeft - track.offsetLeft - aim) < Math.abs(slides[best].offsetLeft - track.offsetLeft - aim) ? i : best, 0)
+    track.classList.remove('dragging'); down = null; go(target)
+  })
+  track.addEventListener('click', (e) => { if (Math.abs(track.scrollLeft - (down?.s ?? track.scrollLeft)) > 6) e.preventDefault() }, true)
+</script>
+</body>
+</html>
