@@ -6,14 +6,51 @@ const inquiryHref = 'mailto:kirkorino@gmail.com?subject=Project%20inquiry%20for%
 
 const links = [
   { href: '#work', label: 'Work', note: String(featuredProjects.length).padStart(2, '0') },
-  { href: '#profile', label: 'Profile', note: 'About' },
   { href: '#process', label: 'Process', note: '4 steps' },
+  { href: '#profile', label: 'Profile', note: 'About' },
   { href: '#contact', label: 'Contact', note: 'Email · Call' },
 ]
 
 export function Header() {
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
+  const header = useRef<HTMLElement>(null)
+
+  // The frosted bar turns to grey mud over dark sections, so it takes their tone.
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const element = header.current
+      if (!element) return
+      const line = element.offsetHeight / 2
+      const isDark = [...document.querySelectorAll('[data-tone="dark"]')].some((section) => {
+        const { top, bottom } = section.getBoundingClientRect()
+        return top <= line && bottom > line
+      })
+      element.classList.toggle('on-dark', isDark)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (!header.current?.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -28,7 +65,7 @@ export function Header() {
   }, [open])
 
   return (
-    <header className={`site-header${open ? ' is-open' : ''}`}>
+    <header ref={header} className={`site-header${open ? ' is-open' : ''}`}>
       <a className="wordmark" href="#top" aria-label="Kirk Orino, back to top" onClick={() => setOpen(false)}>KO<sup>®</sup></a>
       <nav aria-label="Primary navigation">
         <div className="nav-links">

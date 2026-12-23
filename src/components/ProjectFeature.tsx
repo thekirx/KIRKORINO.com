@@ -1,11 +1,14 @@
 import { useState } from 'react'
-import { primaryFeatureCount, type Project } from '../content/projects'
+import { previewSource, previewSrcSet, primaryFeatureCount, type Project } from '../content/projects'
 import { ArrowIcon } from './ArrowIcon'
 
 interface ProjectFeatureProps {
   project: Project
   index: number
 }
+
+/** Projects on a deep background, where the header switches to its dark material. */
+const darkProjects = new Set(['casa-uno-villas', 'pasan-film', 'tela-park', 'oasis-pickleball'])
 
 export function ProjectFeature({ project, index }: ProjectFeatureProps) {
   const [imageFailed, setImageFailed] = useState(false)
@@ -14,6 +17,7 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
     <article
       id={`project-${project.slug}`}
       className={`project-story project-story-${project.slug} ${index < primaryFeatureCount ? 'project-story-primary' : 'project-story-continuation'}`}
+      data-tone={darkProjects.has(project.slug) ? 'dark' : undefined}
       data-testid="featured-project"
     >
       <div className="story-copy" data-reveal>
@@ -27,10 +31,10 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
           rel="noopener noreferrer"
           aria-label={`View ${project.name} live`}
         >
-          View live project <ArrowIcon />
+          View live project <ArrowIcon direction="external" />
         </a>
       </div>
-      <a className="story-media" data-reveal href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} website`}>
+      <a className={`story-media${project.isCapture ? ' is-capture' : ''}`} data-reveal href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} website`}>
         {imageFailed || !project.preview ? (
           <div className={`preview-fallback preview-fallback-${(index % 6) + 1}`} role="img" aria-label={project.previewAlt}>
             <span>{project.name}</span>
@@ -38,8 +42,10 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
         ) : (
           <img
             className={`project-image project-image-${project.slug}`}
-            data-parallax=""
-            src={project.preview}
+            data-parallax={project.isCapture ? undefined : ''}
+            src={previewSource(project.slug, 1600)}
+            srcSet={previewSrcSet(project)}
+            sizes={index < primaryFeatureCount ? '(max-width: 900px) 100vw, 60vw' : '(max-width: 700px) 100vw, 33vw'}
             alt={project.previewAlt}
             width={project.previewWidth}
             height={project.previewHeight}

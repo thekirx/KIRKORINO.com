@@ -1,8 +1,9 @@
 import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
-import { featuredProjects } from '../content/projects'
+import { previewSource } from '../content/projects'
 import { HeroWordArt } from './HeroWordArt'
 
-const heroArt = featuredProjects.map(({ preview }) => preview).filter(Boolean)
+/** Photographs only: screenshots put stray text inside the letters, dark ones read as plain black. */
+const heroArt = ['casa-uno-villas', 'kaen-manila', 'skycourt'].map((slug) => previewSource(slug, 800))
 
 /** How far a deliberate drag may throw the words. */
 const dragLimit = 24

@@ -20,6 +20,8 @@ export interface Project {
   previewAlt: string
   previewWidth?: number
   previewHeight?: number
+  /** A capture of the site itself, shown whole. Without it the preview is a photo and may be cropped. */
+  isCapture?: boolean
   featureHeadline?: string
   featureSummary?: string
 }
@@ -66,6 +68,7 @@ export const featuredProjects: Project[] = [
     previewAlt: 'PicklePro app home screen on a phone, showing weekly games, a streak and a match video review',
     previewWidth: 1600,
     previewHeight: 1200,
+    isCapture: true,
   },
   {
     slug: 'pasan-film',
@@ -80,6 +83,7 @@ export const featuredProjects: Project[] = [
     previewAlt: 'PASAN short film website with the red title wordmark',
     previewWidth: 1600,
     previewHeight: 1000,
+    isCapture: true,
   },
   {
     slug: 'buff-coffee',
@@ -94,6 +98,7 @@ export const featuredProjects: Project[] = [
     previewAlt: 'Buff Coffee Club website homepage',
     previewWidth: 1600,
     previewHeight: 1000,
+    isCapture: true,
   },
   {
     slug: 'tela-park',
@@ -108,6 +113,7 @@ export const featuredProjects: Project[] = [
     previewAlt: 'Tela Park Pickleball Center website homepage',
     previewWidth: 1600,
     previewHeight: 1000,
+    isCapture: true,
   },
   {
     slug: 'cafe-1023',
@@ -122,6 +128,7 @@ export const featuredProjects: Project[] = [
     previewAlt: 'Cafe 10/23 website homepage',
     previewWidth: 1600,
     previewHeight: 881,
+    isCapture: true,
   },
   {
     slug: 'el-poco-cantina',
@@ -136,6 +143,7 @@ export const featuredProjects: Project[] = [
     previewAlt: 'El Poco Cantina website homepage',
     previewWidth: 1600,
     previewHeight: 1000,
+    isCapture: true,
   },
   {
     slug: 'oasis-pickleball',
@@ -150,6 +158,7 @@ export const featuredProjects: Project[] = [
     previewAlt: 'Oasis Pickleball Courts website homepage',
     previewWidth: 1600,
     previewHeight: 875,
+    isCapture: true,
   },
   {
     slug: 'kaen-manila',
@@ -220,3 +229,14 @@ export const allProjects = [...featuredProjects, ...archiveProjects]
 
 /** The first featured projects get the large split layout; the rest pair up in two columns. */
 export const primaryFeatureCount = 6
+
+const previewWidths = [800, 1600]
+
+/** Resized WebP copies of a preview, generated next to the original in /previews/w. */
+export function previewSource(slug: string, width: number) {
+  return `/previews/w/${slug}-${width}.webp`
+}
+
+export function previewSrcSet({ slug, previewWidth = 1600 }: Project) {
+  return previewWidths.map((width) => `${previewSource(slug, width)} ${Math.min(width, previewWidth)}w`).join(', ')
+}

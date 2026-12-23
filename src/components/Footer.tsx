@@ -6,7 +6,7 @@ const inquiryHref = 'mailto:kirkorino@gmail.com?subject=Project%20inquiry%20for%
 
 export function Footer() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-tone="dark">
       <div className="footer-columns">
         <div className="footer-column">
           <p className="footer-heading">Selected work</p>

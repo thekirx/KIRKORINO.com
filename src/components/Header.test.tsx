@@ -35,7 +35,7 @@ describe('Header', () => {
   it('offers every section and the inquiry link in the menu', () => {
     render(<Header />)
     const hrefs = [...document.querySelectorAll('#site-menu a')].map((a) => a.getAttribute('href'))
-    expect(hrefs.slice(0, 4)).toEqual(['#work', '#profile', '#process', '#contact'])
+    expect(hrefs.slice(0, 4)).toEqual(['#work', '#process', '#profile', '#contact'])
     expect(hrefs[4]).toMatch(/^mailto:kirkorino@gmail\.com/)
   })
 })

@@ -11,7 +11,7 @@ export function AboutMe() {
           decoding="async"
           height={portrait.height}
           loading="lazy"
-          src={portrait.src}
+          src="/portrait-900.webp"
           width={portrait.width}
         />
       </div>

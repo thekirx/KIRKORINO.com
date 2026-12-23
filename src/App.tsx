@@ -17,16 +17,17 @@ export default function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <MotionObserver />
       <ScrollRail />
       <Header />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <About />
         <SelectedWork />
         <ProjectArchive />
         <Process />
         <AboutMe />
+        <About />
         <ContactCTA />
       </main>
       <Footer />

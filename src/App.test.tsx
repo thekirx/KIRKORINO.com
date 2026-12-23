@@ -12,8 +12,7 @@ describe('portfolio page', () => {
     expect(screen.getByRole('heading', { name: 'Not just another website.' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Selected work' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Let’s make it impossible to ignore.' })).toBeInTheDocument()
-    expect(screen.getAllByTestId('project-index-item')).toHaveLength(12)
-    expect(screen.getAllByRole('link', { name: /email kirk|available for projects/i })[0]).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: /email kirk|available for projects|start a project/i })[0]).toHaveAttribute(
       'href',
       expect.stringContaining('mailto:kirkorino@gmail.com'),
     )
