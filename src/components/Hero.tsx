@@ -13,7 +13,10 @@ export function Hero() {
       <FluidHeroTitle />
       <div className="hero-foot" data-reveal>
         <p>I build sharp digital identities and useful websites for businesses that deserve to be noticed.</p>
-        <a className="editorial-link" href="#work">Explore selected work <ArrowIcon direction="down" /></a>
+        <div className="hero-actions">
+          <a className="hero-cta" href="#contact">Start a project <ArrowIcon /></a>
+          <a className="editorial-link" href="#work">Selected work <ArrowIcon direction="down" /></a>
+        </div>
       </div>
       <div className="hero-services" aria-label="Services">
         <div className="hero-services-track">

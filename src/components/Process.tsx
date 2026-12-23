@@ -27,7 +27,7 @@ export function Process() {
   return (
     <section className="process" id="process" aria-labelledby="process-title">
       <div className="process-intro" data-reveal>
-        <p className="meta-text">How it works / 04</p>
+        <p className="meta-text">How it works / 01</p>
         <SplitHeading id="process-title">How the work actually gets built.</SplitHeading>
         <p className="process-lede">
           Every project runs the same way, whether it’s a one-page brand site or a business system: understand first,

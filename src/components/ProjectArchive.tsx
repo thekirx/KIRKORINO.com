@@ -23,7 +23,7 @@ export function ProjectArchive() {
   ]
 
   return (
-    <section className="project-archive" aria-labelledby="archive-title">
+    <section className="project-archive" data-tone="dark" aria-labelledby="archive-title">
       <div className="archive-intro" data-reveal>
         <p className="meta-text">Full archive / {archiveProjects.length}</p>
         <SplitHeading id="archive-title">The wider body of work.</SplitHeading>
@@ -34,7 +34,7 @@ export function ProjectArchive() {
             <span className="archive-number">{String(index + 1).padStart(2, '0')}</span>
             <span className="archive-name">{project.name}</span>
             <span className="archive-category">{project.category}</span>
-            <ArrowIcon />
+            <ArrowIcon direction="external" />
           </a>
         ))}
       </div>

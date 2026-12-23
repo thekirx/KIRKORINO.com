@@ -10,7 +10,7 @@ const CYCLE_MS = 3400
 // Previews range from near-black to nearly the paper colour (Cafe 10/23 and Que
 // Perfumery both sit around luma 175-182 against a 242 background). Compositing
 // a fixed ink veil under the art keeps every frame legible inside the letters.
-const VEIL = 'linear-gradient(rgb(10 10 10 / 45%), rgb(10 10 10 / 45%))'
+const VEIL = 'linear-gradient(rgb(10 10 10 / 18%), rgb(10 10 10 / 18%))'
 
 /**
  * Plays project art inside a word's letterforms via background-clip: text.
