@@ -22,10 +22,10 @@ describe('portfolio page', () => {
     )
   })
 
-  it('renders twelve featured links and all eighteen archive links securely', () => {
+  it('renders thirteen featured links and all eighteen archive links securely', () => {
     render(<App />)
 
-    expect(screen.getAllByTestId('featured-project')).toHaveLength(12)
+    expect(screen.getAllByTestId('featured-project')).toHaveLength(13)
     expect(screen.getAllByTestId('archive-project')).toHaveLength(18)
     for (const link of screen.getAllByRole('link', { name: /view (?:live project|.* live)/i })) {
       expect(link).toHaveAttribute('target', '_blank')

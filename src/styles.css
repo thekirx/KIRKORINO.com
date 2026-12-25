@@ -200,6 +200,9 @@ h1, h2, h3 { text-wrap: balance; }
 .project-story-casa-uno-villas .story-media { aspect-ratio: 4 / 5; }
 .project-story-casa-uno-villas .project-image { object-position: center; }
 
+.project-story-bahay-ni { background: #0d5a45; color: #fff; }
+.primary-stories .project-story-bahay-ni .story-copy h3 { font-size: clamp(3.25rem, 6.4vw, 7rem); line-height: 1.02; }
+
 .project-story-buff-coffee { background: #f4e4d2; }
 
 .project-story-tela-park { background: #101f38; color: #fff; }
