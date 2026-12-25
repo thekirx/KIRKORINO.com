@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { allProjects, archiveProjects, featuredProjects } from './projects'
 
 describe('project catalog', () => {
-  it('contains twelve ordered featured projects and eighteen archive projects', () => {
+  it('contains thirteen ordered featured projects and eighteen archive projects', () => {
     expect(featuredProjects.map(({ name }) => name)).toEqual([
       'Hakum Auto Care',
       'Casa Uno Villas',
+      'Bahay ni Kirk Orino',
       'PicklePro',
       'PASAN',
       'Buff Coffee Club',
@@ -18,7 +19,7 @@ describe('project catalog', () => {
       'Que Perfumery',
     ])
     expect(archiveProjects).toHaveLength(18)
-    expect(allProjects).toHaveLength(30)
+    expect(allProjects).toHaveLength(31)
   })
 
   it('lists the newest Vercel deployments ahead of the older archive entries', () => {

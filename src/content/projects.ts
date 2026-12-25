@@ -56,6 +56,21 @@ export const featuredProjects: Project[] = [
     previewHeight: 1700,
   },
   {
+    slug: 'bahay-ni',
+    name: 'Bahay ni Kirk Orino',
+    category: 'Experiments',
+    description: 'A 3D walk-through of our house in the browser: two floors, a garden, and a bamboo kubo.',
+    featureHeadline: 'Bahay ni Kirk Orino',
+    featureSummary: 'Tuloy po kayo! Walk through our house in 3D: two floors, a garden, and a bamboo kubo, with a guided tour, a map, and a night mode.',
+    url: 'https://bahayni.kirkorino.com',
+    featured: true,
+    preview: '/previews/bahay-ni.jpg',
+    previewAlt: 'Bahay ni Kirk Orino 3D house tour, showing the garden, the house and a bamboo kubo',
+    previewWidth: 1600,
+    previewHeight: 1000,
+    isCapture: true,
+  },
+  {
     slug: 'picklepro',
     name: 'PicklePro',
     category: 'Software & Systems',
@@ -228,7 +243,7 @@ export const archiveProjects: Project[] = [
 export const allProjects = [...featuredProjects, ...archiveProjects]
 
 /** The first featured projects get the large split layout; the rest pair up in two columns. */
-export const primaryFeatureCount = 6
+export const primaryFeatureCount = 7
 
 const previewWidths = [800, 1600]
 

@@ -8,7 +8,7 @@ interface ProjectFeatureProps {
 }
 
 /** Projects on a deep background, where the header switches to its dark material. */
-const darkProjects = new Set(['casa-uno-villas', 'pasan-film', 'tela-park', 'oasis-pickleball'])
+const darkProjects = new Set(['casa-uno-villas', 'bahay-ni', 'pasan-film', 'tela-park', 'oasis-pickleball'])
 
 export function ProjectFeature({ project, index }: ProjectFeatureProps) {
   const [imageFailed, setImageFailed] = useState(false)
