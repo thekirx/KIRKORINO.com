@@ -443,7 +443,10 @@ main:focus { outline: none; }
 .copy-email { min-height: 2.75rem; min-width: 9rem; padding: 0 1.25rem; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
 @media (hover: hover) { .copy-email:hover { background: #fff; color: var(--blue); } }
 .contact-actions { align-items: center; justify-content: flex-start; flex-wrap: wrap; }
-.contact-actions .phone-link { margin-left: auto; text-transform: none; font-size: 1rem; letter-spacing: 0; }
+.contact-brief { max-width: 34rem; margin: 0 0 var(--intro); font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.4; }
+.contact-phone { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+@media (min-width: 1000px) { .contact-phone { margin-left: auto; } }
+.contact-actions .phone-link { text-transform: none; font-size: 1rem; letter-spacing: 0; }
 
 .footer-bar { align-items: center; }
 
@@ -492,7 +495,6 @@ main:focus { outline: none; }
   .project-continuation .project-story, .project-continuation .project-story:nth-child(3n) { border-right: 0; padding: 2.5rem var(--gutter); }
   .project-continuation .story-copy h3 { font-size: 2.5rem; }
   .primary-stories .project-story { padding-block: 3.5rem; }
-  .contact-actions .phone-link { margin-left: 0; }
   .contact-actions { grid-template-columns: 1fr; gap: 1rem; }
   .contact-email { width: 100%; }
   .copy-email { min-height: 3.25rem; }

@@ -1,8 +1,8 @@
+import { email, inquiryHref, phoneDisplay, phoneHref } from '../content/contact'
 import { capabilities } from '../content/practice'
 import { featuredProjects } from '../content/projects'
 import { ArrowIcon } from './ArrowIcon'
-
-const inquiryHref = 'mailto:kirkorino@gmail.com?subject=Project%20inquiry%20for%20Kirk%20Orino'
+import { CurrentYear } from './CurrentYear'
 
 export function Footer() {
   return (
@@ -26,8 +26,8 @@ export function Footer() {
         <div className="footer-column">
           <p className="footer-heading">Get in touch</p>
           <ul>
-            <li><a href={inquiryHref}>kirkorino@gmail.com</a></li>
-            <li><a href="tel:+639310588704">0931 058 8704</a></li>
+            <li><a href={inquiryHref}>{email}</a></li>
+            <li><a href={phoneHref}>{phoneDisplay}</a></li>
           </ul>
         </div>
         <div className="footer-column">
@@ -40,7 +40,7 @@ export function Footer() {
       </div>
       <p className="footer-wordmark" aria-hidden="true"><span data-label="Kirk" /><span data-label="Orino" /></p>
       <div className="footer-bar">
-        <span>© 2026 Kirk Orino</span>
+        <span>© <CurrentYear /> Kirk Orino</span>
         <span>Designed and built in Manila</span>
         <a className="back-to-top" href="#top">Back to top <ArrowIcon direction="up" /></a>
       </div>

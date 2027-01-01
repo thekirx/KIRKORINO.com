@@ -1,5 +1,6 @@
 import { capabilities } from '../content/practice'
 import { ArrowIcon } from './ArrowIcon'
+import { CurrentYear } from './CurrentYear'
 import { FluidHeroTitle } from './FluidHeroTitle'
 
 export function Hero() {
@@ -7,12 +8,12 @@ export function Hero() {
     <section className="hero" id="top">
       <div className="hero-meta meta-text">
         <p>Web designer + developer</p>
-        <p>Selected work / 2026</p>
+        <p>Selected work / <CurrentYear /></p>
         <p>Manila, PH</p>
       </div>
       <FluidHeroTitle />
       <div className="hero-foot" data-reveal>
-        <p>I build sharp digital identities and useful websites for businesses that deserve to be noticed.</p>
+        <p>I build websites and booking systems for restaurants, courts, clinics, and shops across the Philippines.</p>
         <div className="hero-actions">
           <a className="hero-cta" href="#contact">Start a project <ArrowIcon /></a>
           <a className="editorial-link" href="#work">Selected work <ArrowIcon direction="down" /></a>

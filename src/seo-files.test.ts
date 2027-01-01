@@ -22,8 +22,8 @@ describe('static SEO files', () => {
       'https://kirkorino.com/og-image.png',
     )
     expect.soft(document.querySelector('meta[property="og:image:type"]')?.getAttribute('content')).toBe('image/png')
-    expect.soft(document.querySelector('meta[property="og:image:width"]')?.getAttribute('content')).toBe('1729')
-    expect.soft(document.querySelector('meta[property="og:image:height"]')?.getAttribute('content')).toBe('910')
+    expect.soft(document.querySelector('meta[property="og:image:width"]')?.getAttribute('content')).toBe('1200')
+    expect.soft(document.querySelector('meta[property="og:image:height"]')?.getAttribute('content')).toBe('630')
     expect.soft(document.querySelector('meta[name="twitter:card"]')?.getAttribute('content')).toBe('summary_large_image')
     expect.soft(document.querySelector('meta[name="twitter:title"]')?.getAttribute('content')).toBe(socialTitle)
     expect.soft(document.querySelector('meta[name="twitter:description"]')?.getAttribute('content')).toBe(description)

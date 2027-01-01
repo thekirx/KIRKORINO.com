@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { featuredProjects } from '../content/projects'
+import { inquiryHref } from '../content/contact'
 import { ArrowIcon } from './ArrowIcon'
-
-const inquiryHref = 'mailto:kirkorino@gmail.com?subject=Project%20inquiry%20for%20Kirk%20Orino'
 
 const links = [
   { href: '#work', label: 'Work', note: String(featuredProjects.length).padStart(2, '0') },
